@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  fireredtts2:
+    build: .
+    container_name: fireredtts2
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-0}
+      - PORT=7860
+      - GPU_IDLE_TIMEOUT=${GPU_IDLE_TIMEOUT:-60}
+      - PRETRAINED_DIR=/app/pretrained_models/FireRedTTS2
+    ports:
+      - "0.0.0.0:${PORT:-7870}:7860"
+    volumes:
+      - ./pretrained_models:/app/pretrained_models
+      - ./outputs:/app/outputs
+      - ./examples:/app/examples
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

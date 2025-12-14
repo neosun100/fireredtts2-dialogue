@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fireredtts2": {
+      "command": "python3",
+      "args": ["mcp_server.py"],
+      "env": {
+        "PRETRAINED_DIR": "./pretrained_models/FireRedTTS2",
+        "GPU_IDLE_TIMEOUT": "600"
+      }
+    }
+  }
+}

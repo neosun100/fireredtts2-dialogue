@@ -7,3 +7,8 @@ librosa
 optuna
 accelerate
 tensorboard
+flask
+flask-cors
+flasgger
+fastmcp
+pydantic
